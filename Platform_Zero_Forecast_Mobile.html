@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Platform Zero — 18-Month Forecast</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#eef6ef;--sf:#fff;--s2:#e4f0e7;
+  --forest:#1b4d2e;--fmid:#2d7a4a;--flt:#4caf72;
+  --mint:#e8f5e9;--pastel:#c8e6c9;--pasteld:#a5d6a7;
+  --border:#cce3d0;--borderS:#9ecba8;
+  --text:#0f2d1a;--text2:#2d5c3a;--text3:#5c8c6a;--text4:#8ab89a;
+  --blue:#1565c0;--bluel:#e3f2fd;
+  --purple:#5e35b1;--purplel:#ede7f6;
+  --amber:#e65100;--amberl:#fff3e0;
+  --red:#c62828;--teal:#00695c;
+  --coral:#ad1457;--corall:#fce4ec;
+  --f:'Plus Jakarta Sans',sans-serif;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:14px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* ── HEADER ── */
+.hdr{background:var(--forest);padding:1.25rem 1rem 1rem}
+.brand{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--flt);text-transform:uppercase;margin-bottom:6px}
+h1{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.1;margin-bottom:5px}
+h1 em{color:var(--flt);font-style:normal}
+.sub{font-size:12px;color:#a5d6a7;margin-bottom:10px}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+.flag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:5px}
+.fa{background:rgba(230,81,0,.25);color:#ffcc80;border:1px solid rgba(230,81,0,.4)}
+.fg{background:rgba(76,175,114,.25);color:#a5d6a7;border:1px solid rgba(76,175,114,.4)}
+.fc{background:rgba(173,20,87,.25);color:#f48fb1;border:1px solid rgba(173,20,87,.4)}
+.fd{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+
+/* ── KPI STRIP ── */
+.kpi-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border-bottom:2px solid var(--border)}
+.kpi{background:var(--sf);padding:10px 12px}
+.kpi-l{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text4);margin-bottom:3px;line-height:1.2}
+.kpi-v{font-size:16px;font-weight:800;color:var(--forest);line-height:1}
+.kv-am{color:var(--amber)!important}.kv-tl{color:var(--teal)!important}.kv-co{color:var(--coral)!important}
+
+/* ── MAIN ── */
+.main{padding:.9rem .9rem 3rem}
+.sl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text4);margin:1.2rem 0 .6rem;display:flex;align-items:center;gap:8px}
+.sl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── SLIDERS — mobile-first stacked ── */
+.cbar{display:flex;flex-direction:column;gap:0;background:var(--sf);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1rem}
+.cp{display:flex;align-items:center;gap:0;padding:9px 12px;border-bottom:1px solid var(--border)}
+.cp:last-child{border-bottom:none}
+.cp label{font-size:11px;color:var(--text3);font-weight:500;flex:1;min-width:0}
+.cp input[type=range]{width:90px;accent-color:var(--forest);cursor:pointer;flex-shrink:0;margin:0 8px}
+.cp span{font-size:12px;font-weight:700;color:var(--forest);min-width:50px;text-align:right;flex-shrink:0}
+
+/* ── STREAM CARDS ── */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.sc{background:var(--sf);border:1px solid var(--border);border-radius:10px;padding:10px 11px}
+.sc.highlight{border-color:var(--flt);border-width:2px}
+.sc-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sc-name{font-size:11px;font-weight:700;color:var(--text)}
+.bdg{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:8px}
+.bg{background:#d4edda;color:#1a5c35}.bb{background:var(--bluel);color:var(--blue)}.bp{background:var(--purplel);color:var(--purple)}.ba{background:var(--amberl);color:var(--amber)}.bc{background:var(--corall);color:var(--coral)}
+.sc-val{font-size:17px;font-weight:800;line-height:1;margin-bottom:2px}
+.sc-sub{font-size:9px;color:var(--text4);margin-bottom:7px;line-height:1.35}
+.sbg{height:3px;background:var(--pastel);border-radius:2px;overflow:hidden}
+.sbf{height:100%;border-radius:2px}
+
+/* ── CHART CARDS ── */
+.cc{background:var(--sf);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:.9rem}
+.cct{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.ccs{font-size:10px;color:var(--text3);margin-bottom:9px}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text2)}
+.lsq{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.lci{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* ── INFO BOX ── */
+.infobox{background:var(--mint);border-left:4px solid var(--flt);border-radius:0 10px 10px 0;padding:10px 12px;margin-bottom:.9rem;font-size:12px;color:var(--text2);line-height:1.55}
+.infobox strong{color:var(--forest)}
+
+/* ── NOTE ── */
+.note{background:var(--amberl);border:1px solid #ffcc80;border-radius:10px;padding:11px 12px;margin-bottom:.9rem}
+.nt{font-size:11px;font-weight:700;color:var(--amber);margin-bottom:4px}
+.nb{font-size:11px;color:#7f3900;line-height:1.55}
+
+/* ── MOBILE TABLE — card style ── */
+.mob-table{display:flex;flex-direction:column;gap:6px;margin-bottom:.9rem}
+.mob-row{background:var(--sf);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.mob-row.milestone{border-color:var(--amber);border-width:2px}
+.mob-row-hdr{background:var(--s2);padding:8px 12px;display:flex;align-items:center;justify-content:space-between}
+.mob-mo{font-size:12px;font-weight:700;color:var(--forest)}
+.mob-mo.mstone{color:var(--amber)}
+.mob-net{font-size:14px;font-weight:800}
+.mob-net.pos{color:var(--forest)}
+.mob-net.neg{color:var(--red)}
+.mob-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.mob-cell{padding:7px 12px;border-top:1px solid var(--bg)}
+.mob-cell:nth-child(odd){border-right:1px solid var(--bg)}
+.mob-cell-l{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text4);margin-bottom:1px}
+.mob-cell-v{font-size:12px;font-weight:600;color:var(--text2)}
+
+/* ── SUMMARY ── */
+.sum-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.sum-tbl th{background:var(--s2);padding:7px 8px;text-align:right;font-weight:600;color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border);white-space:nowrap}
+.sum-tbl th:first-child{text-align:left}
+.sum-tbl td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--bg);color:var(--text2);white-space:nowrap;font-size:11px}
+.sum-tbl td:first-child{text-align:left;color:var(--text);font-weight:500;font-size:10px}
+.sum-tbl .tr2 td{background:var(--s2)!important;font-weight:700;color:var(--text)!important;border-top:2px solid var(--borderS)!important}
+.pos{color:#1b4d2e!important;font-weight:700}
+.neg{color:var(--red)!important;font-weight:700}
+
+.tw{background:var(--sf);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:.9rem}
+.tt{padding:10px 12px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text)}
+.scrl{overflow-x:auto}
+
+footer{padding:1rem;border-top:1px solid var(--border);font-size:10px;color:var(--text4);text-align:center}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="brand">Platform Zero — Growth Forecast</div>
+  <h1>18-Month Revenue <em>Ramp</em></h1>
+  <p class="sub">5 streams · Compounding model · All figures AUD</p>
+  <div class="flags">
+    <span class="flag fc"><span class="fd" style="background:#f48fb1"></span>Compounding hospitality stream</span>
+    <span class="flag fa"><span class="fd" style="background:#ffcc80"></span>M12 — Export marketplace</span>
+    <span class="flag fg"><span class="fd" style="background:var(--flt)"></span>Break-even M3–4</span>
+  </div>
+</div>
+
+<div class="kpi-row" id="kpi-row"></div>
+
+<div class="main">
+
+  <div class="infobox" id="model-insight"></div>
+
+  <div class="sl">Adjust assumptions</div>
+  <div class="cbar">
+    <div class="cp"><label>Hiring pace (reps/mo)</label><input type="range" id="c-pace" min="1" max="4" value="2" step="1" oninput="rebuild()"><span id="v-pace">2</span></div>
+    <div class="cp"><label>New businesses/rep/week</label><input type="range" id="c-biz" min="1" max="6" value="3" step="1" oninput="rebuild()"><span id="v-biz">3</span></div>
+    <div class="cp"><label>Avg customer weekly spend</label><input type="range" id="c-spend" min="800" max="1200" value="1000" step="50" oninput="rebuild()"><span id="v-spend">A$1,000</span></div>
+    <div class="cp"><label>Your margin per order</label><input type="range" id="c-mgn" min="15" max="30" value="22" step="1" oninput="rebuild()"><span id="v-mgn">22%</span></div>
+    <div class="cp"><label>Wholesaler avg vol/day</label><input type="range" id="c-wsvol" min="7500" max="47000" value="19750" step="500" oninput="rebuild()"><span id="v-wsvol">A$19.8K</span></div>
+    <div class="cp"><label>Wholesaler take rate</label><input type="range" id="c-wsrate" min="2" max="4" value="3" step="0.5" oninput="rebuild()"><span id="v-wsrate">3%</span></div>
+    <div class="cp"><label>Platform Zero txn rate</label><input type="range" id="c-zprate" min="1" max="3" value="2" step="0.5" oninput="rebuild()"><span id="v-zprate">2%</span></div>
+  </div>
+
+  <div class="sl">Revenue streams — month 18 run rate</div>
+  <div class="sgrid" id="stream-grid"></div>
+
+  <div class="cc">
+    <div class="cct">Monthly revenue — all 5 streams</div>
+    <div class="ccs">Bars = revenue · green line = profit · red line = loss</div>
+    <div class="leg">
+      <span class="li"><span class="lsq" style="background:#ad1457"></span>Hospitality</span>
+      <span class="li"><span class="lsq" style="background:#1976d2"></span>Platform Zero</span>
+      <span class="li"><span class="lsq" style="background:#7c3aed"></span>Wholesalers</span>
+      <span class="li"><span class="lsq" style="background:#d97706"></span>Export</span>
+      <span class="li"><span class="lci" style="background:#1b4d2e"></span>Profit</span>
+      <span class="li"><span class="lci" style="background:#c62828"></span>Loss</span>
+    </div>
+    <div style="position:relative;width:100%;height:240px">
+      <canvas id="ch-main" role="img" aria-label="Stacked monthly revenue chart">Revenue by stream over 18 months.</canvas>
+    </div>
+  </div>
+
+  <div class="cc">
+    <div class="cct">Cumulative profit / loss</div>
+    <div class="ccs">Running total — green = cash-positive, red = deficit</div>
+    <div style="position:relative;width:100%;height:180px">
+      <canvas id="ch-cum" role="img" aria-label="Cumulative P&L">Cumulative P&amp;L.</canvas>
+    </div>
+  </div>
+
+  <div class="cc">
+    <div class="cct">Revenue mix at month 18</div>
+    <div class="ccs">Share of monthly revenue by stream</div>
+    <div style="position:relative;width:100%;height:200px">
+      <canvas id="ch-mix" role="img" aria-label="Revenue mix doughnut">Revenue mix.</canvas>
+    </div>
+  </div>
+
+  <div class="cc">
+    <div class="cct">Active customer base growth</div>
+    <div class="ccs">Cumulative hospitality businesses on platform</div>
+    <div style="position:relative;width:100%;height:170px">
+      <canvas id="ch-cust" role="img" aria-label="Customer growth">Customer growth.</canvas>
+    </div>
+  </div>
+
+  <div class="sl">Global marketplace milestone</div>
+  <div class="note">
+    <div class="nt">Month 12 — Global Export &amp; Import Marketplace Build</div>
+    <div class="nb">Export transitions from BDM-managed revenue (~A$127K/mo by M5) to the foundation for a full global marketplace launching mid-2027. From M12, export revenue steps up ~15%/month as marketplace activity begins.</div>
+  </div>
+
+  <div class="sl">Month-by-month cashflow</div>
+  <div class="mob-table" id="mob-table"></div>
+
+  <div class="sl">Period summary</div>
+  <div class="tw" id="summary-wrap"></div>
+
+</div>
+
+<footer>Platform Zero · 18-Month Growth Model · All figures AUD · Sliders update in real time</footer>
+
+<script>
+const USD_AUD=1.58;
+const FIXED_MO=Math.round(106000*USD_AUD);
+const HOS_MO=Math.round(6500*USD_AUD);
+const REP_MO=Math.round(6200*USD_AUD);
+const WKS_MO=52/12;
+const EXP_KPI=Math.round(80000*USD_AUD);
+const EXP_RAMP=4;
+const EXP_MGN=0.17;
+const CUST_REP=13;
+const ZP_TXN_DAY=Math.round(500*USD_AUD);
+const TDAYS=21;
+const WS_MAX=500;
+const WS_RAMP=12;
+
+let cMain,cCum,cMix,cCust;
+
+function fa(n){
+  const abs=Math.abs(n);
+  let s=abs>=1e6?'A$'+(abs/1e6).toFixed(2)+'M':abs>=1e3?'A$'+Math.round(abs/1000)+'K':'A$'+Math.round(abs).toLocaleString();
+  return(n<0?'-':'')+s;
+}
+
+function rebuild(){
+  const pace=parseInt(document.getElementById('c-pace').value);
+  const bizWk=parseInt(document.getElementById('c-biz').value);
+  const spend=parseInt(document.getElementById('c-spend').value);
+  const mgnPct=parseInt(document.getElementById('c-mgn').value)/100;
+  const wsVol=parseInt(document.getElementById('c-wsvol').value);
+  const wsRate=parseFloat(document.getElementById('c-wsrate').value)/100;
+  const zpRate=parseFloat(document.getElementById('c-zprate').value)/100;
+
+  document.getElementById('v-pace').textContent=pace;
+  document.getElementById('v-biz').textContent=bizWk;
+  document.getElementById('v-spend').textContent='A$'+spend.toLocaleString();
+  document.getElementById('v-mgn').textContent=Math.round(mgnPct*100)+'%';
+  document.getElementById('v-wsvol').textContent=fa(wsVol);
+  document.getElementById('v-wsrate').textContent=Math.round(wsRate*100)+'%';
+  document.getElementById('v-zprate').textContent=Math.round(zpRate*100)+'%';
+
+  const months=[];let reps=2,activeCusts=0,cum=0;
+  for(let m=1;m<=18;m++){
+    if(m>1)reps=Math.min(reps+pace,40);
+    const newCusts=reps*bizWk*WKS_MO;
+    activeCusts+=newCusts;
+    const hospRev=activeCusts*spend*WKS_MO;
+    const hospProfit=hospRev*mgnPct;
+    const zpInc=reps*CUST_REP*ZP_TXN_DAY*TDAYS*zpRate;
+    const prog=Math.min(m/WS_RAMP,1);
+    const curve=prog<0.5?2*prog*prog:1-Math.pow(-2*prog+2,2)/2;
+    const wsAct=Math.round(WS_MAX*curve);
+    const wsInc=wsAct*wsVol*TDAYS*wsRate;
+    let expRev=m<=EXP_RAMP?EXP_KPI*(m/EXP_RAMP):m>=12?EXP_KPI*(1+(m-12)*0.15):EXP_KPI;
+    const expProfit=expRev*EXP_MGN;
+    const totalRev=hospRev+zpInc+wsInc+expRev;
+    const totalGP=hospProfit+zpInc+wsInc+expProfit;
+    const costs=FIXED_MO+HOS_MO+(reps*REP_MO);
+    const net=totalGP-costs;
+    cum+=net;
+    months.push({m,reps,activeCusts:Math.round(activeCusts),hospRev,hospProfit,zpInc,wsAct,wsInc,expRev,expProfit,totalRev,totalGP,costs,net,cum,isMilestone:m===12});
+  }
+
+  renderKPI(months);
+  renderCards(months);
+  renderCharts(months);
+  renderMobTable(months);
+  renderSummary(months);
+  renderInsight(months);
+}
+
+function renderKPI(months){
+  const m18=months[17];
+  const y1net=months.slice(0,12).reduce((a,m)=>a+m.net,0);
+  const totNet=months.reduce((a,m)=>a+m.net,0);
+  const be=months.find(m=>m.cum>=0);
+  document.getElementById('kpi-row').innerHTML=`
+    <div class="kpi"><div class="kpi-l">M18 revenue</div><div class="kpi-v">${fa(m18.totalRev)}</div></div>
+    <div class="kpi"><div class="kpi-l">M18 net profit</div><div class="kpi-v ${m18.net>0?'':'kv-am'}">${fa(m18.net)}</div></div>
+    <div class="kpi"><div class="kpi-l">Active custs M18</div><div class="kpi-v kv-co">${m18.activeCusts.toLocaleString()}</div></div>
+    <div class="kpi"><div class="kpi-l">Year 1 P&amp;L</div><div class="kpi-v ${y1net>0?'':'kv-am'}">${fa(y1net)}</div></div>
+    <div class="kpi"><div class="kpi-l">18-mo total P&amp;L</div><div class="kpi-v ${totNet>0?'':'kv-am'}">${fa(totNet)}</div></div>
+    <div class="kpi"><div class="kpi-l">Break-even</div><div class="kpi-v kv-tl">${be?'Month '+be.m:'Post-18'}</div></div>
+  `;
+}
+
+function renderInsight(months){
+  const m18=months[17];
+  const hospShare=(m18.hospProfit/m18.totalGP*100).toFixed(0);
+  const wsShare=(m18.wsInc/m18.totalGP*100).toFixed(0);
+  const be=months.find(m=>m.cum>=0);
+  document.getElementById('model-insight').innerHTML=
+    `<strong>Key insight:</strong> The hospitality stream is compounding — every business signed stays and transacts weekly. At M18 with ${m18.activeCusts.toLocaleString()} active customers, it contributes <strong>${hospShare}%</strong> of gross profit. Wholesalers add <strong>${wsShare}%</strong> in near-pure profit. Break-even: <strong>${be?'Month '+be.m:'post-18'}</strong>.`;
+}
+
+function renderCards(months){
+  const m=months[17];
+  const gpTot=m.hospProfit+m.zpInc+m.wsInc+m.expProfit;
+  const p=v=>Math.max(3,Math.round(v/gpTot*100));
+  document.getElementById('stream-grid').innerHTML=`
+    <div class="sc highlight">
+      <div class="sc-hdr"><span class="sc-name">Hospitality</span><span class="bdg bc">Compounding</span></div>
+      <div class="sc-val" style="color:var(--coral)">${fa(m.hospRev)}<span style="font-size:10px;font-weight:400;color:var(--text4)">/mo</span></div>
+      <div class="sc-sub">${m.activeCusts.toLocaleString()} businesses · ${fa(m.hospProfit)} profit</div>
+      <div class="sbg"><div class="sbf" style="width:${p(m.hospProfit)}%;background:var(--coral)"></div></div>
+    </div>
+    <div class="sc">
+      <div class="sc-hdr"><span class="sc-name">Platform Zero</span><span class="bdg bb">Passive</span></div>
+      <div class="sc-val" style="color:var(--blue)">${fa(m.zpInc)}<span style="font-size:10px;font-weight:400;color:var(--text4)">/mo</span></div>
+      <div class="sc-sub">${m.reps*CUST_REP} customers · 2% per txn</div>
+      <div class="sbg"><div class="sbf" style="width:${p(m.zpInc)}%;background:#1976d2"></div></div>
+    </div>
+    <div class="sc">
+      <div class="sc-hdr"><span class="sc-name">Wholesalers</span><span class="bdg bp">Network</span></div>
+      <div class="sc-val" style="color:var(--purple)">${fa(m.wsInc)}<span style="font-size:10px;font-weight:400;color:var(--text4)">/mo</span></div>
+      <div class="sc-sub">${m.wsAct} wholesalers active</div>
+      <div class="sbg"><div class="sbf" style="width:${p(m.wsInc)}%;background:#7c3aed"></div></div>
+    </div>
+    <div class="sc">
+      <div class="sc-hdr"><span class="sc-name">Export</span><span class="bdg ba">Intl</span></div>
+      <div class="sc-val" style="color:var(--amber)">${fa(m.expRev)}<span style="font-size:10px;font-weight:400;color:var(--text4)">/mo</span></div>
+      <div class="sc-sub">Marketplace build M12</div>
+      <div class="sbg"><div class="sbf" style="width:${p(m.expProfit)}%;background:#d97706"></div></div>
+    </div>
+  `;
+}
+
+function renderCharts(months){
+  const labels=months.map(m=>'M'+m.m);
+  const hR=months.map(m=>Math.round(m.hospRev));
+  const zR=months.map(m=>Math.round(m.zpInc));
+  const wR=months.map(m=>Math.round(m.wsInc));
+  const eR=months.map(m=>Math.round(m.expRev));
+  const nD=months.map(m=>Math.round(m.net));
+  const cD=months.map(m=>Math.round(m.cum));
+  const cuD=months.map(m=>m.activeCusts);
+
+  const zonePlugin={
+    id:'zp',
+    beforeDatasetsDraw(chart){
+      const{ctx,chartArea:{top,bottom,left,right,width},scales}=chart;
+      if(!scales.y2)return;
+      const zY=Math.min(Math.max(scales.y2.getPixelForValue(0),top),bottom);
+      ctx.save();
+      ctx.fillStyle='rgba(27,77,46,0.05)';ctx.fillRect(left,top,width,zY-top);
+      ctx.fillStyle='rgba(198,40,40,0.06)';ctx.fillRect(left,zY,width,bottom-zY);
+      ctx.strokeStyle='#1b4d2e';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);
+      ctx.beginPath();ctx.moveTo(left,zY);ctx.lineTo(right,zY);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle='#1b4d2e';ctx.font='bold 8px sans-serif';
+      ctx.fillText('BREAK-EVEN',left+4,zY-4);
+      ctx.restore();
+    }
+  };
+
+  if(cMain)cMain.destroy();
+  cMain=new Chart(document.getElementById('ch-main'),{
+    type:'bar',plugins:[zonePlugin],
+    data:{labels,datasets:[
+      {label:'Hospitality',data:hR,backgroundColor:'rgba(173,20,87,0.75)',stack:'s'},
+      {label:'Platform Zero',data:zR,backgroundColor:'#1976d2',stack:'s'},
+      {label:'Wholesalers',data:wR,backgroundColor:'#7c3aed',stack:'s'},
+      {label:'Export',data:eR,backgroundColor:'#d97706',stack:'s'},
+      {label:'NET PROFIT',data:nD.map(v=>v>=0?v:null),type:'line',borderColor:'#1b4d2e',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#1b4d2e',pointBorderColor:'#fff',pointBorderWidth:1.5,tension:0.35,yAxisID:'y2',spanGaps:false},
+      {label:'NET LOSS',data:nD.map(v=>v<0?v:null),type:'line',borderColor:'#c62828',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#c62828',pointBorderColor:'#fff',pointBorderWidth:1.5,tension:0.35,yAxisID:'y2',spanGaps:false},
+      {label:'_conn',data:nD,type:'line',borderColor:'rgba(100,100,100,0.2)',borderWidth:1,borderDash:[3,3],pointRadius:0,tension:0.35,yAxisID:'y2'}
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index'},
+      plugins:{legend:{display:false},tooltip:{callbacks:{
+        label:c=>{
+          if(c.dataset.label==='_conn')return null;
+          const v=c.raw;if(v===null||v===undefined)return null;
+          if(c.dataset.label==='NET PROFIT')return'↑ PROFIT: '+fa(v);
+          if(c.dataset.label==='NET LOSS')return'↓ LOSS: '+fa(v);
+          return c.dataset.label+': '+fa(v);
+        }
+      }}},
+      scales:{
+        x:{stacked:true,ticks:{color:'#5c8c6a',font:{size:9}},grid:{color:'rgba(27,77,46,0.05)'}},
+        y:{stacked:true,ticks:{color:'#5c8c6a',font:{size:9},callback:v=>fa(v)},grid:{color:'rgba(27,77,46,0.05)'}},
+        y2:{position:'right',ticks:{color:'#2d5c3a',font:{size:9,weight:'600'},callback:v=>v===0?'A$0':fa(v)},grid:{display:false}}
+      }
+    }
+  });
+
+  if(cCum)cCum.destroy();
+  const ptC=cD.map(v=>v>=0?'#1b4d2e':'#c62828');
+  cCum=new Chart(document.getElementById('ch-cum'),{
+    type:'line',
+    data:{labels,datasets:[{label:'Cumulative',data:cD,borderColor:'#1b4d2e',backgroundColor:'rgba(27,77,46,0.08)',fill:true,borderWidth:2.5,pointRadius:3,pointBackgroundColor:ptC,tension:0.4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Cumulative: '+fa(c.raw)}}},
+      scales:{x:{ticks:{color:'#5c8c6a',font:{size:9}},grid:{color:'rgba(27,77,46,0.05)'}},y:{ticks:{color:'#5c8c6a',font:{size:9},callback:v=>fa(v)},grid:{color:'rgba(27,77,46,0.05)'}}}}
+  });
+
+  const m18=months[17];
+  const mix=[Math.round(m18.hospRev),Math.round(m18.zpInc),Math.round(m18.wsInc),Math.round(m18.expRev)];
+  const mixT=mix.reduce((a,b)=>a+b,0);
+  if(cMix)cMix.destroy();
+  cMix=new Chart(document.getElementById('ch-mix'),{
+    type:'doughnut',
+    data:{labels:['Hospitality','Platform Zero','Wholesalers','Export'],datasets:[{data:mix,backgroundColor:['#ad1457','#1976d2','#7c3aed','#d97706'],borderWidth:2,borderColor:'#fff',hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#2d5c3a',font:{size:10},boxWidth:10,padding:8}},tooltip:{callbacks:{label:c=>c.label+': '+fa(c.raw)+' ('+((c.raw/mixT)*100).toFixed(0)+'%)'}}},cutout:'60%'}
+  });
+
+  if(cCust)cCust.destroy();
+  cCust=new Chart(document.getElementById('ch-cust'),{
+    type:'bar',
+    data:{labels,datasets:[{label:'Active customers',data:cuD,backgroundColor:'rgba(173,20,87,0.55)',borderColor:'#ad1457',borderWidth:1}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw.toLocaleString()+' businesses'}}},
+      scales:{x:{ticks:{color:'#5c8c6a',font:{size:9}},grid:{color:'rgba(27,77,46,0.05)'}},y:{ticks:{color:'#5c8c6a',font:{size:9},callback:v=>v.toLocaleString()},grid:{color:'rgba(27,77,46,0.05)'}}}}
+  });
+}
+
+function renderMobTable(months){
+  document.getElementById('mob-table').innerHTML=months.map(d=>{
+    const netCls=d.net>=0?'pos':'neg';
+    const moLabel=d.isMilestone?`<span class="mob-mo mstone">M${d.m} ★ Marketplace</span>`:`<span class="mob-mo">Month ${d.m}</span>`;
+    return`<div class="mob-row${d.isMilestone?' milestone':''}">
+      <div class="mob-row-hdr">
+        ${moLabel}
+        <span class="mob-net ${netCls}">${fa(d.net)}</span>
+      </div>
+      <div class="mob-body">
+        <div class="mob-cell"><div class="mob-cell-l">Reps</div><div class="mob-cell-v">${d.reps}</div></div>
+        <div class="mob-cell"><div class="mob-cell-l">Active custs</div><div class="mob-cell-v">${d.activeCusts.toLocaleString()}</div></div>
+        <div class="mob-cell"><div class="mob-cell-l">Hosp. revenue</div><div class="mob-cell-v" style="color:#ad1457">${fa(d.hospRev)}</div></div>
+        <div class="mob-cell"><div class="mob-cell-l">Hosp. profit</div><div class="mob-cell-v" style="color:#ad1457">${fa(d.hospProfit)}</div></div>
+        <div class="mob-cell"><div class="mob-cell-l">Wholesalers</div><div class="mob-cell-v" style="color:var(--purple)">${fa(d.wsInc)}</div></div>
+        <div class="mob-cell"><div class="mob-cell-l">Platform Zero</div><div class="mob-cell-v" style="color:var(--blue)">${fa(d.zpInc)}</div></div>
+        <div class="mob-cell"><div class="mob-cell-l">Total revenue</div><div class="mob-cell-v" style="font-weight:700">${fa(d.totalRev)}</div></div>
+        <div class="mob-cell"><div class="mob-cell-l">Cumulative</div><div class="mob-cell-v ${d.cum>=0?'pos':'neg'}">${fa(d.cum)}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSummary(months){
+  const H1=months.slice(0,6),H2=months.slice(6,12),Y1=months.slice(0,12),M2=months.slice(12,18),ALL=months;
+  const s=(a,k)=>a.reduce((t,m)=>t+m[k],0);
+  const nc=v=>v>=0?'pos':'neg';
+  const rows=[['Hospitality revenue','hospRev'],['Hospitality profit','hospProfit'],['Platform Zero','zpInc'],['Wholesalers','wsInc'],['Export','expRev']];
+  let h=`<div class="tt">Period summary (AUD)</div><div class="scrl"><table class="sum-tbl">
+    <thead><tr><th>Stream</th><th>H1</th><th>H2</th><th>Year 1</th><th>M13–18</th><th>Total</th></tr></thead><tbody>`;
+  rows.forEach(([l,k])=>{h+=`<tr><td>${l}</td><td>${fa(s(H1,k))}</td><td>${fa(s(H2,k))}</td><td>${fa(s(Y1,k))}</td><td>${fa(s(M2,k))}</td><td>${fa(s(ALL,k))}</td></tr>`;});
+  const rev={H1:s(H1,'totalRev'),H2:s(H2,'totalRev'),Y1:s(Y1,'totalRev'),M2:s(M2,'totalRev'),all:s(ALL,'totalRev')};
+  const cst={H1:s(H1,'costs'),H2:s(H2,'costs'),Y1:s(Y1,'costs'),M2:s(M2,'costs'),all:s(ALL,'costs')};
+  const net={H1:s(H1,'net'),H2:s(H2,'net'),Y1:s(Y1,'net'),M2:s(M2,'net'),all:s(ALL,'net')};
+  h+=`<tr class="tr2"><td>Total revenue</td><td>${fa(rev.H1)}</td><td>${fa(rev.H2)}</td><td>${fa(rev.Y1)}</td><td>${fa(rev.M2)}</td><td>${fa(rev.all)}</td></tr>
+  <tr><td style="padding-left:10px;color:var(--text4);font-size:10px">Less costs</td><td class="neg">${fa(-cst.H1)}</td><td class="neg">${fa(-cst.H2)}</td><td class="neg">${fa(-cst.Y1)}</td><td class="neg">${fa(-cst.M2)}</td><td class="neg">${fa(-cst.all)}</td></tr>
+  <tr class="tr2"><td>Net profit</td><td class="${nc(net.H1)}">${fa(net.H1)}</td><td class="${nc(net.H2)}">${fa(net.H2)}</td><td class="${nc(net.Y1)}">${fa(net.Y1)}</td><td class="${nc(net.M2)}">${fa(net.M2)}</td><td class="${nc(net.all)}">${fa(net.all)}</td></tr>
+  </tbody></table></div>`;
+  document.getElementById('summary-wrap').innerHTML=h;
+}
+
+rebuild();
+</script>
+</body>
+</html>
